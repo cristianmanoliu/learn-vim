@@ -24,8 +24,10 @@ export default {
     <kbd>w</kbd> stops at the dot on its way across.</p>
 
     <p><strong>Your turn.</strong> Every target sits on the start or the end of
-    a word, so <kbd>w</kbd> <kbd>b</kbd> <kbd>e</kbd> can always reach it —
-    no <kbd>h</kbd> or <kbd>l</kbd> this time. Complete 15 targets.</p>
+    a word, so <kbd>w</kbd> <kbd>b</kbd> <kbd>e</kbd> can always reach it.
+    Use <kbd>j</kbd> and <kbd>k</kbd> to change lines — but <kbd>h</kbd> and
+    <kbd>l</kbd> are blocked, so move across each line by words. Complete 15
+    targets.</p>
   `,
   challenge: {
     sample: [
@@ -40,7 +42,10 @@ export default {
       "describe(user);",
       "",
     ].join('\n'),
-    allowedKeys: ['w', 'b', 'e'],
+    // j/k are allowed so a learner can change lines directly instead of
+    // mashing w to wrap. h/l stay blocked — they'd let you nudge onto a
+    // target character-by-character and skip word motions entirely.
+    allowedKeys: ['w', 'b', 'e', 'j', 'k'],
     targetCount: 15,
     // w/b/e can only land on word starts and ends — restrict targets to those
     // cells so every spawn is actually reachable.
