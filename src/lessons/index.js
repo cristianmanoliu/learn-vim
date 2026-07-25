@@ -13,9 +13,9 @@ export const CATEGORIES = [
     { slug: 'making-small-edits', title: 'Making Small Edits', live: false },
   ]},
   { name: 'Essential Motions', lessons: [
-    { slug: 'moving-by-WORDs', title: 'Moving by WORDs', live: false },
-    { slug: 'moving-to-line-ends', title: 'Moving to Line Ends', live: false },
-    { slug: 'finding-characters', title: 'Finding Characters', live: false },
+    { slug: 'moving-by-WORDs', title: 'Moving by WORDs', live: true },
+    { slug: 'moving-to-line-ends', title: 'Moving to Line Ends', live: true },
+    { slug: 'finding-characters', title: 'Finding Characters', live: true },
   ]},
   { name: 'Basic Operators', lessons: [
     { slug: 'delete', title: 'Delete', live: false },
@@ -23,15 +23,15 @@ export const CATEGORIES = [
     { slug: 'yank-and-paste', title: 'Yank and Paste', live: false },
   ]},
   { name: 'Advanced Vertical Movement', lessons: [
-    { slug: 'relative-line-jumps', title: 'Relative Line Jumps', live: false },
-    { slug: 'absolute-line-jumps', title: 'Absolute Line Jumps', live: false },
-    { slug: 'paragraph-jumps', title: 'Paragraph Jumps', live: false },
+    { slug: 'relative-line-jumps', title: 'Relative Line Jumps', live: true },
+    { slug: 'absolute-line-jumps', title: 'Absolute Line Jumps', live: true },
+    { slug: 'paragraph-jumps', title: 'Paragraph Jumps', live: true },
     { slug: 'window-scrolls', title: 'Window Scrolls', live: false },
   ]},
   { name: 'Search', lessons: [
-    { slug: 'search', title: 'Search', live: false },
-    { slug: 'repeat-search', title: 'Repeat Search', live: false },
-    { slug: 'quick-word-search', title: 'Quick Word Search', live: false },
+    { slug: 'search', title: 'Search', live: true },
+    { slug: 'repeat-search', title: 'Repeat Search', live: true },
+    { slug: 'quick-word-search', title: 'Quick Word Search', live: true },
   ]},
   { name: 'Text Objects — Bracket Pairs', lessons: [
     { slug: 'bracket-pairs', title: 'Bracket Pairs', live: false },
