@@ -25,7 +25,18 @@ describe('isKeyAllowed', () => {
     expect(isKeyAllowed(ev({ key: 'r', metaKey: true }), allowed)).toBe(true);
     expect(isKeyAllowed(ev({ key: 'c', ctrlKey: true }), allowed)).toBe(true);
   });
-  it('is case-insensitive against the allow-list', () => {
-    expect(isKeyAllowed(ev({ key: 'H', shiftKey: true }), allowed)).toBe(true);
+  it('matches case-sensitively: w and W are different vim motions', () => {
+    // Listing 'w' must NOT permit 'W' — word vs WORD are distinct lessons.
+    expect(isKeyAllowed(ev({ key: 'H', shiftKey: true }), allowed)).toBe(false);
+    expect(isKeyAllowed(ev({ key: 'W', shiftKey: true }), ['w'])).toBe(false);
+    expect(isKeyAllowed(ev({ key: 'w' }), ['w'])).toBe(true);
+  });
+  it('allows an uppercase key when it is explicitly listed', () => {
+    expect(isKeyAllowed(ev({ key: 'W', shiftKey: true }), ['W', 'B', 'E'])).toBe(true);
+    expect(isKeyAllowed(ev({ key: 'w' }), ['W', 'B', 'E'])).toBe(false);
+  });
+  it('gates shifted punctuation used as motions', () => {
+    expect(isKeyAllowed(ev({ key: '$', shiftKey: true }), ['0', '^', '$'])).toBe(true);
+    expect(isKeyAllowed(ev({ key: '$', shiftKey: true }), ['w'])).toBe(false);
   });
 });

@@ -10,8 +10,10 @@ export function isKeyAllowed(event, allowedKeys) {
   if (CONTROL_KEYS.has(event.key)) return true;
   // Only single printable characters are gate-checked; multi-char keys like
   // ArrowLeft fall through to blocked (arrows are intentionally disallowed).
+  // Matching is case-SENSITIVE: w and W (and b/B, e/E) are different vim
+  // motions, so a lesson teaching `w` must be able to block `W`.
   if (event.key.length === 1) {
-    return allowedKeys.includes(event.key.toLowerCase());
+    return allowedKeys.includes(event.key);
   }
   return false;
 }
