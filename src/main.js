@@ -3,9 +3,11 @@ import { renderSidebar } from './sidebar.js';
 import { startRouter, navigate } from './router.js';
 import { renderLesson } from './lesson.js';
 import basicMovement from './lessons/basic-movement.js';
+import movingByWords from './lessons/moving-by-words.js';
 
 const LESSON_MODULES = {
   'basic-movement': basicMovement,
+  'moving-by-words': movingByWords,
 };
 
 const sidebarEl = document.querySelector('#sidebar');

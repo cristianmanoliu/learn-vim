@@ -78,6 +78,7 @@ export function mountPlayground({ parent, challenge, slug, onComplete }) {
       if (onComplete) onComplete();
     },
     targetCount: challenge.targetCount,
+    eligibleCells: challenge.eligibleCells,
   });
 
   // Also listen for explicit vim-mode-change events for immediate badge updates.

@@ -4,6 +4,7 @@ import { parseSlug } from './router.js';
 describe('parseSlug', () => {
   it('extracts a live slug from a well-formed hash', () => {
     expect(parseSlug('#/lessons/basic-movement')).toBe('basic-movement');
+    expect(parseSlug('#/lessons/moving-by-words')).toBe('moving-by-words');
   });
   it('falls back to the default for empty/garbage hashes', () => {
     expect(parseSlug('')).toBe('basic-movement');

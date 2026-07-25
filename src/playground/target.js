@@ -8,6 +8,7 @@ export function createTargetGame({
   onComplete,
   targetCount = 15,
   rng = Math.random,
+  eligibleCells,
 }) {
   let hits = 0;
   let done = false;
@@ -16,7 +17,9 @@ export function createTargetGame({
   function spawn() {
     const lines = getLines();
     const cursor = getCursorCell();
-    target = pickTargetCell(lines, cursor, rng);
+    // eligibleCells is undefined for lessons that don't restrict targets,
+    // which falls through to pickTargetCell's all-cells default.
+    target = pickTargetCell(lines, cursor, rng, eligibleCells);
     showTarget(target);
   }
 

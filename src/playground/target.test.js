@@ -15,11 +15,23 @@ function harness(cursorSeq, opts = {}) {
     onComplete,
     targetCount: opts.targetCount ?? 2,
     rng: opts.rng ?? (() => 0),
+    eligibleCells: opts.eligibleCells,
   });
   return { game, shown, progress, onComplete, advance: () => { idx++; } };
 }
 
 describe('createTargetGame', () => {
+  it('spawns only from the eligibleCells filter when a lesson supplies one', () => {
+    // Filter offers a single cell; every spawn must be that cell.
+    const h = harness([{ line: 1, col: 0 }], {
+      targetCount: 3,
+      eligibleCells: () => [{ line: 2, col: 4 }],
+      rng: Math.random,
+    });
+    h.game.start();
+    expect(h.shown[0]).toEqual({ line: 2, col: 4 });
+  });
+
   it('spawns a first target on start and reports 0 progress', () => {
     const h = harness([{ line: 2, col: 4 }]);
     h.game.start();

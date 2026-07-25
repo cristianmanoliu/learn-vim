@@ -4,7 +4,7 @@ export const CATEGORIES = [
   { name: 'Basic Vim', lessons: [
     { slug: 'intro-to-modes', title: 'Intro to Modes', live: false },
     { slug: 'basic-movement', title: 'Basic Movement', live: true },
-    { slug: 'moving-by-words', title: 'Moving by Words', live: false },
+    { slug: 'moving-by-words', title: 'Moving by Words', live: true },
     { slug: 'insert-mode', title: 'Insert Mode', live: false },
   ]},
   { name: 'Insert Like a Pro', lessons: [
