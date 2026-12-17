@@ -1,48 +1,26 @@
 # learn-vim
 
-An interactive, browser-based Vim trainer. Navigate a real code buffer with
-`hjkl` to hit green targets, with live mode readout and key-gating — built on
-CodeMirror 6 + `@replit/codemirror-vim`.
+Interactive browser-based Vim trainer built with CodeMirror 6 and Vite.
 
-> Inspired by [vim-hero.com](https://www.vim-hero.com). The lesson structure and
-> the target-hitting practice mechanic are modeled on that site; the
-> implementation here is independent.
+**Purpose:** Practice Vim movement (`hjkl`) by hitting green targets in a real code buffer, with live mode readout and key-gating. Inspired by [vim-hero.com](https://www.vim-hero.com) (independent implementation).
 
-## Run
+## Quick Start
 
-```bash
-npm install      # first time only
-npm run dev      # dev server at http://localhost:5173
-```
+1. Install dependencies: `npm install`
+2. Start the dev server: `npm run dev`
+3. Open `http://localhost:5173` and start **Basic Movement**.
 
-Open the URL and start with **Basic Movement** (the one live lesson in this v1).
+## Commands
 
-## Build
+- `npm run dev` — start the Vite dev server at `http://localhost:5173`.
+- `npm test` — run Vitest unit tests for game, router, and progress logic.
+- `npm run build` — build a static bundle into `dist/`.
+- `npm run preview` — serve the built bundle locally.
 
-```bash
-npm run build    # static bundle in dist/
-npm run preview  # serve the built bundle
-```
+## How It's Built
 
-## Test
-
-```bash
-npm test         # vitest unit tests (pure game/router/progress logic)
-```
-
-## How it's built
-
-- `src/lessons/index.js` — the lesson catalog (single source of truth for the
-  sidebar and router). Add a lesson by adding an entry and a lesson module.
-- `src/playground/` — the game engine: `editor.js` (CodeMirror factory +
-  target decoration), `keygate.js` (allow-list + toast), `target.js` (the
-  hit-the-target loop), `modeline.js` (mode + progress bar), `controller.js`
-  (wires them together).
-- A lesson module exports `{ meta, prose, challenge }`; `challenge` is
-  `{ sample, allowedKeys, targetCount }`. Untimed today; the game loop accepts
-  scoring hooks so a timed mode can be added without rework.
-
-## Scope
-
-This is a v1 vertical slice: the full engine + navigation shell, proven with one
-live lesson. All other categories appear in the sidebar as "coming soon."
+- `src/lessons/index.js` — lesson catalog driving the sidebar and router.
+- `src/playground/` — game engine (`editor.js`, `keygate.js`, `target.js`, `modeline.js`, `controller.js`).
+- Lesson modules export `{ meta, prose, challenge }` (`sample`, `allowedKeys`, `targetCount`).
+- Built on CodeMirror 6 + `@replit/codemirror-vim`.
+- Current scope: v1 vertical slice with one live lesson (**Basic Movement**); other categories appear as coming soon.
